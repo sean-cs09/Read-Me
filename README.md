@@ -1,6 +1,6 @@
 # Read-Me
 # Phyton
-Contains structred techniques, variables, conversion from English and Pseudocode to Phyton, and code based on the questions provided.
+Contains structred techniques, variables, conversion from English and Pseudocode to Phyton, and code based on the questions provided.\
 [The Practical Exam](https://drive.google.com/drive/folders/1g1Qczwlu3qDvy7xKGJcfQXt1md8Ix-ig?usp=sharing)
 # Arduino Touchless Smart Wastebin
 
