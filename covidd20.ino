@@ -1,20 +1,24 @@
+#include <Servo.h>
 const int trigPin = 8;
 const int echoPin = 9;
 const int buzzer = 6;
-const int relay = 10;
+const int irSensorPin = 7;
 long duration;
 int distance;
-unsigned int timer = 0;
+Servo lidServo;
 void setup() {
   // put your setup code here, to run once:
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
   pinMode(buzzer, OUTPUT);
-  pinMode(relay, OUTPUT);  
+  pinMode(irSensorPin, INPUT);
+  lidServo.attach(10);
+  lidServo.write(0);//0 degrees is the starting position
   Serial.begin(9600);
 }
 
 void loop() {
+  int sensorState = digitalRead(irSensorPin);
   // put your main code here, to run repeatedly:
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
@@ -35,18 +39,23 @@ void loop() {
   Serial.print(distance);
   Serial.println(" cm");
   if (distance <= 10) {
-    analogWrite(buzzer,9);
-    digitalWrite(relay,LOW);
-    delay(200);
-    digitalWrite(relay,HIGH);
-    delay(300);
-    digitalWrite(buzzer,LOW);
-  
-  } else {
-    digitalWrite(buzzer,LOW);
-    digitalWrite(relay,HIGH);
+    lidServo.write(90);
+    delay(1000);
+    lidServo.write(0);
   }
-  
+    if (sensorState == LOW) {          // Object detected (active-LOW on most modules)
+    analogWrite(buzzer, 200);
+    digitalWrite(buzzer, LOW);
+    delay(100);
+    analogWrite(buzzer, 200);
+    digitalWrite(buzzer, LOW);
+    Serial.println("Full");
+  } else {
+    digitalWrite(buzzer, LOW);
+    Serial.println("Clear");
+  }
+
+
   // Delay sebelum pengukuran berikutnya
   delay(1000);
 }
