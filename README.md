@@ -1,7 +1,7 @@
 # Read-Me
 # Arduino Touchless Smart Wastebin
 
-A hands-free smart wastebin built with an Arduino microcontroller, an ultrasonic distance sensor, and a servo motor. When a hand approaches within the trigger range, the lid opens automatically and closes after a short delay.
+A hands-free smart wastebin built with an Arduino microcontroller, an ultrasonic distance sensor, and a servo motor. When a hand approaches within the trigger range, the lid opens automatically and closes after a short delay. This project is done by myself with mentor guidance.
 
 ## Demo Video
 [Watch the working prototype here](https://drive.google.com/drive/folders/1HPcJGh0wJmEfmLXF4RwVCl7UA6b9qEmg)
